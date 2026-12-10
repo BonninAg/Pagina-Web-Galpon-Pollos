@@ -1,0 +1,142 @@
+:root {
+  --bg-fondo: #0f172a;
+  --bg-panel: #1e293b;
+  --bg-tarjeta: #0f172a;
+  --borde: #334155;
+  --texto-principal: #f8fafc;
+  --texto-secundario: #94a3b8;
+  --color-on: #22c55e;
+  --color-off: #475569;
+  --color-pendiente: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg-fondo);
+  color: var(--texto-principal);
+  padding: 1.5rem;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.badge {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.badge.conectado { background: rgba(34, 197, 94, 0.2); color: var(--color-on); }
+.badge.desconectado { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+
+/* Distribución de paneles */
+.grid-paneles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.panel h2 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: var(--texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Grilla interna de actuadores dentro de cada panel */
+.grid-actuadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+.actuador-card {
+  background-color: var(--bg-tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 1rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Estado Encendido general */
+.actuador-card.encendido {
+  border-color: var(--color-on);
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.15);
+}
+
+.icono-wrapper {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  color: var(--color-off);
+  transition: color 0.3s, transform 0.3s;
+}
+
+.encendido .icono-wrapper {
+  color: var(--color-on);
+}
+
+/* Colores personalizados para LEDs cuando están encendidos */
+.encendido[data-nombre="LED_Rojo"] .icono-wrapper { color: #ef4444; }
+.encendido[data-nombre="LED_Amarillo"] .icono-wrapper { color: #eab308; }
+.encendido[data-nombre="LED_Verde"] .icono-wrapper { color: #22c55e; }
+.encendido[data-nombre="CLF"] .icono-wrapper { color: #f97316; }
+.encendido[data-nombre="ENF"] .icono-wrapper { color: #38bdf8; }
+
+/* Animación de rotación para ventiladores encendidos */
+.encendido[data-tipo="ventilador"] .icono-wrapper svg {
+  animation: girar 2s linear infinite;
+}
+
+@keyframes girar {
+  100% { transform: rotate(360deg); }
+}
+
+.actuador-nombre {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.actuador-estado {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--texto-secundario);
+}
+
+.encendido .actuador-estado {
+  color: var(--color-on);
+}
+
+.estado-solicitado {
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--color-pendiente);
+}

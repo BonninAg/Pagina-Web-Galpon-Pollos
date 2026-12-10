@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estado de Actuadores</title>
+
+  <link rel="stylesheet" href="../Actuadores/Actuadores.css">
+  <!-- Librería de íconos vectoriales -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+</head>
+<body>
+  <header class="topbar">
+    <h1>Monitor de Actuadores</h1>
+    <span id="estado-conexion" class="badge desconectado">Conectando...</span>
+  </header>
+
+  <!-- Contenedor donde se renderizan los paneles dinámicamente -->
+  <main id="contenedor-paneles" class="grid-paneles"></main>
+
+  <script type="module" src="../Actuadores/Actuadores.js"></script>
+</body>
+</html>

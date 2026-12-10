@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Configuración de Control - Galpón Avícola</title>
     <!-- Hoja de estilos separada -->
-   <link rel="stylesheet" href="styles.css">
+   <link rel="stylesheet" href="../configGalpon/styles.css">
 </head>
 <body>
 
@@ -19,7 +19,7 @@
             <div class="actions">
                 <button type="button" id="btnAddRow" class="btn btn-secondary">+ Agregar Etapa</button>
                 <button type="button" id="btnReset" class="btn btn-secondary">Restablecer</button>
-                <button type="button" id="btnSave" class="btn btn-primary">Guardar Configuración</button>
+                <button type="button" id="btnSave" class="btn btn-primary">Validar y Guardar</button>
             </div>
         </header>
 
@@ -62,9 +62,10 @@
     </main>
 
     <!-- Lógica modular separada -->
-    <script type="module" src= "firebase-config.js"></script>
-    <script type="module" src="script.js"></script>
+    
+    <script type="module" src="../configGalpon/script.js"></script>
 
-    <a href="../PagInicio/indexInicio.html" class="boton-redireccion"> Inicio</a>
+    <a href="../PagInicio/indexInicio.html" class="btn btn-secondary"> Inicio</a>
+    <a href="../index.html" class="btn btn-secondary">Loggin</a>
 </body>
 </html>

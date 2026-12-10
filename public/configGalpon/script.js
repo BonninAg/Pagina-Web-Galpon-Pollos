@@ -1,23 +1,26 @@
-import { ref, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { db } from "./firebase-config.js";
+import { ref, set, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { db } from "../firebase-config.js";
 
-/**
- * Módulo de Configuración de Parámetros Avícolas
- * Estructura limpia y escalable para conectar fácilmente con ESP32 / Backend.
- */
 
-// 1. ESTADO INICIAL (Datos exactos de la tabla de referencia)
-const INITIAL_CONFIG = [
-    {Dia_Desde: 0,  Dia_Hasta: 3,  Temp_Min: 30, Temp_Max: 32, Hum_Min: 50, Hum_Max: 60, Luz_Min: 40, Luz_Max: 50, Hora_Desde: 5, Minuto_Desde: 30, Hora_Hasta: 22, Minuto_Hasta: 30 },
-    {Dia_Desde: 4,  Dia_Hasta: 7,  Temp_Min: 28, Temp_Max: 30, Hum_Min: 50, Hum_Max: 60, Luz_Min: 40, Luz_Max: 50, Hora_Desde: 5, Minuto_Desde: 30, Hora_Hasta: 22, Minuto_Hasta: 30 },
-    {Dia_Desde: 8,  Dia_Hasta: 14, Temp_Min: 26, Temp_Max: 28, Hum_Min: 50, Hum_Max: 60, Luz_Min: 10, Luz_Max: 20, Hora_Desde: 5, Minuto_Desde: 30, Hora_Hasta: 22, Minuto_Hasta: 30 },
-    {Dia_Desde: 15, Dia_Hasta: 21, Temp_Min: 24, Temp_Max: 26, Hum_Min: 50, Hum_Max: 60, Luz_Min: 10, Luz_Max: 20, Hora_Desde: 5, Minuto_Desde: 30, Hora_Hasta: 22, Minuto_Hasta: 30 },
-    {Dia_Desde: 22, Dia_Hasta: 28, Temp_Min: 22, Temp_Max: 24, Hum_Min: 50, Hum_Max: 70, Luz_Min: 10, Luz_Max: 20, Hora_Desde: 5, Minuto_Desde: 30, Hora_Hasta: 22, Minuto_Hasta: 30 },
-    {Dia_Desde: 29, Dia_Hasta: 46, Temp_Min: 20, Temp_Max: 22, Hum_Min: 50, Hum_Max: 70, Luz_Min: 10, Luz_Max: 20, Hora_Desde: 5, Minuto_Desde: 30, Hora_Hasta: 22, Minuto_Hasta: 30 }
-];
+async function cargarValores (){
+    const configRef = ref(db, "Configuracion");
+    
+    try {
+        const listaConfiguracion = await get(configRef);
+
+        if (!listaConfiguracion.exists()) {
+            console.log("No data available");
+        }
+        return listaConfiguracion.val();
+
+    } catch (error) {
+    console.error(error);
+    }
+}
+
 
 // Copia de trabajo que el usuario va modificando
-let configRows = structuredClone(INITIAL_CONFIG);
+let configRows = await cargarValores ();
 
 // 2. REFERENCIAS AL DOM
 const tableBody = document.getElementById('tableBody');
@@ -54,38 +57,42 @@ function createInputCell(rowIndex, field, value, unit = '', min, max, step) {
 /**
  * Dibuja todas las filas en el tbody basándose en el arreglo `configRows`
  */
+
+
 function renderTable() {
-    tableBody.innerHTML = configRows.map((row, index) => `
+    console.log('configRows tipo:', typeof configRows, 'Value:', configRows);
+
+    tableBody.innerHTML = Object.entries(configRows).map(([rowIndex, row ]) => `
         <tr>   
-            <td> ${index +1} </td>
+            <td> ${parseInt(rowIndex) + 1} </td>
 
             <!-- Edad (Días) -->
-            ${createInputCell(index, 'Dia_Desde', row.Dia_Desde,     'd', 0, 365, 1)}
-            ${createInputCell(index, 'Dia_Hasta',   row.Dia_Hasta,   'd', 0, 365, 1)}
+            ${createInputCell(rowIndex, 'Dia_Desde', row.Dia_Desde,   'd', 0, 365, 1)}
+            ${createInputCell(rowIndex, 'Dia_Hasta', row.Dia_Hasta,   'd', 0, 365, 1)}
              
             <!-- SP Temp (°C) -->
-            ${createInputCell(index, 'Temp_Min',  row.Temp_Min,  '°C',  10, 45, 0.1)}
-            ${createInputCell(index, 'Temp_Max',  row.Temp_Max,  '°C',  10, 45, 0.1)}
+            ${createInputCell(rowIndex, 'Temp_Min',  row.Temp_Min,  '°C',  10, 45, 0.1)}
+            ${createInputCell(rowIndex, 'Temp_Max',  row.Temp_Max,  '°C',  10, 45, 0.1)}
             
             <!-- SP Hum (%) -->
-            ${createInputCell(index, 'Hum_Min',    row.Hum_Min,    '%', 0, 100, 1)}
-            ${createInputCell(index, 'Hum_Max',    row.Hum_Max,    '%', 0, 100, 1)}
+            ${createInputCell(rowIndex, 'Hum_Min',    row.Hum_Min,    '%', 0, 100, 1)}
+            ${createInputCell(rowIndex, 'Hum_Max',    row.Hum_Max,    '%', 0, 100, 1)}
             
             <!-- SP Luz (%) -->
-            ${createInputCell(index, 'Luz_Min', row.Luz_Min, '%', 0, 100, 1)}
-            ${createInputCell(index, 'Luz_Max', row.Luz_Max, '%', 0, 100, 1)}
+            ${createInputCell(rowIndex, 'Luz_Min', row.Luz_Min, '%', 0, 100, 1)}
+            ${createInputCell(rowIndex, 'Luz_Max', row.Luz_Max, '%', 0, 100, 1)}
             
             <!-- Horarios de iluminación: Inicio (hs / m) -->
-            ${createInputCell(index, 'Hora_Desde',      row.Hora_Desde,      'hs', 0, 23, 1)}
-            ${createInputCell(index, 'Minuto_Desde',    row.Minuto_Desde,    'm',  0, 59, 1)}
+            ${createInputCell(rowIndex, 'Hora_Desde',      row.Hora_Desde,      'hs', 0, 23, 1)}
+            ${createInputCell(rowIndex, 'Minuto_Desde',    row.Minuto_Desde,    'm',  0, 59, 1)}
             
             <!-- Horarios de iluminación: Fin (hs / m) -->
-            ${createInputCell(index, 'Hora_Hasta',     row.Hora_Hasta,     'hs', 0, 23, 1)}
-            ${createInputCell(index, 'Minuto_Hasta',   row.Minuto_Hasta,   'm',  0, 59, 1)}
+            ${createInputCell(rowIndex, 'Hora_Hasta',     row.Hora_Hasta,     'hs', 0, 23, 1)}
+            ${createInputCell(rowIndex, 'Minuto_Hasta',   row.Minuto_Hasta,   'm',  0, 59, 1)}
             
             <!-- Eliminar fila -->
             <td>
-                <button type="button" class="btn-delete" data-delete="${index}" title="Eliminar etapa">✕</button>
+                <button type="button" class="btn-delete" data-delete="${rowIndex}" title="Eliminar etapa">✕</button>
             </td>
         </tr>
     `).join('');
@@ -118,6 +125,17 @@ function validarCampos() {
             const min = Campo.min;
             const max = Campo.max;
 
+            const fila = Number(Campo.dataset.row);
+            const columna = Campo.dataset.field;
+
+            console.log('max tipo:', typeof max, 'Value:', max);
+            console.log('fila tipo:', typeof fila, 'Value:', fila);
+            console.log('columna tipo:', typeof columna, 'Value:', columna);
+
+            if (estado.badInput) {
+                showStatus(`No se permiten caracteres o decimales en la fila '${fila}' columna '${columna}'.`, true);
+                return false;
+            } 
             if (estado.valueMissing) {
                 showStatus("El campo no puede estar vacío.", true);
                 return false;
@@ -128,10 +146,6 @@ function validarCampos() {
             } 
             if (estado.rangeOverflow) {
                 showStatus(`El número debe ser menor o igual a '${max}'.`, true);
-                return false;
-            } 
-            if (estado.badInput) {
-                showStatus("Por favor, ingresa un número válido.", true);
                 return false;
             } 
             if (estado.stepMismatch) {
@@ -164,10 +178,10 @@ btnAddRow.addEventListener('click', () => {
     const nextStart = lastRow ? lastRow.Dia_Hasta + 1 : 0;
 
     configRows.push({
-        Dia_Desde: nextStart,
-        Dia_Hasta: nextStart + 7,
-        Temp_Min: lastRow ? Math.max(18, lastRow.Temp_Min - 2) : 20,
-        Temp_Max: lastRow ? Math.max(20, lastRow.Temp_Max - 2) : 22,
+        Dia_Desde: configRows[configRows.length - 1].Dia_Hasta + 1,
+        Dia_Hasta: configRows[configRows.length - 1].Dia_Hasta + 7,
+        Temp_Min: 20,
+        Temp_Max: 22,
         Hum_Min: 50,
         Hum_Max: 70,
         Luz_Min: 10,
@@ -181,8 +195,8 @@ btnAddRow.addEventListener('click', () => {
     renderTable();
 });
 
-btnReset.addEventListener('click', () => {
-    configRows = structuredClone(INITIAL_CONFIG);
+btnReset.addEventListener('click', async () => {
+    configRows = await cargarValores ();
     renderTable();
     showStatus('Valores restablecidos a la tabla original.');
 });

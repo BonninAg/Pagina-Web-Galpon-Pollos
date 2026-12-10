@@ -1,16 +1,12 @@
 {
   "hosting": {
-    "public": "configGalpon",
+    "public": "public",
+    "cleanUrls": true,
+    "trailingSlash": false,
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
-    ],
-    "rewrites": [
-      {
-        "source": "/",
-        "destination": "/configGalpon/index.html"
-      }
     ]
   }
 }

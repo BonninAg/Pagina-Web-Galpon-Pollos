@@ -274,3 +274,129 @@ tbody tr:hover {
     font-size: 0.7rem;
   }
 }
+
+
+
+/* ------------------------------------------------------------------------------------------------------------ */
+
+.mapa-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.imagen-galpon {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.capa-nodos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* Permite interactuar solo con los pines */
+}
+
+.nodo-pin {
+  position: absolute;
+  transform: translate(-50%, -50%); /* Centra el punto exacto en la coordenada */
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.nodo-punto {
+  width: 16px;
+  height: 16px;
+  background-color: #10b981; /* Verde activo */
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.8);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.nodo-pin:hover .nodo-punto {
+  transform: scale(1.3);
+}
+
+.nodo-pin.offline .nodo-punto {
+  background-color: #64748b;
+  box-shadow: none;
+}
+
+/* Tooltip con lecturas en tiempo real */
+.nodo-tarjeta {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(6px);
+  border: 1px solid #334155;
+  color: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.nodo-titulo {
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.number-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #444;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #1e1e24;
+}
+
+.number-stepper .btn-step {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background-color: #2b2b36;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease;
+}
+
+.number-stepper .btn-step:hover {
+    background-color: #3d3d4d;
+}
+
+.number-stepper .btn-step:active {
+    background-color: #505066;
+}
+
+.number-stepper input[type="number"] {
+    width: 48px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    color: #fff;
+    text-align: center;
+    font-size: 1rem;
+    -moz-appearance: textfield; /* Firefox */
+}
+
+/* Ocultar flechas nativas en Chrome, Safari, Edge y Opera */
+.number-stepper input[type="number"]::-webkit-outer-spin-button,
+.number-stepper input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
