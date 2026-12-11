@@ -374,7 +374,9 @@ tbody tr:hover {
     color: #fff;
     text-align: center;
     font-size: 1rem;
+    appearance: textfield;
     -moz-appearance: textfield; /* Firefox */
+    
 }
 
 /* Ocultar flechas nativas en Chrome, Safari, Edge y Opera */
