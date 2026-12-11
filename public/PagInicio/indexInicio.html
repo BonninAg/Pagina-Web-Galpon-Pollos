@@ -4,95 +4,121 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Monitor de Galpón Avícola</title>
+
+        <!-- Librería de íconos vectoriales -->
+    <script src="https://unpkg.com/lucide@latest"></script>
     
     <link rel="stylesheet" href="../PagInicio/stylesInicio.css">
+
 </head>
-    <body>
-    <div class="container">
-        <header>
-            <h1>Control de Galpón</h1>
-            <div id="reloj-actual" class="reloj">--:--:--</div>
 
-            <a href="../configGalpon/index.html" class="btn btn-secondary">Configuración</a>
-            <a href="../index.html" class="btn btn-secondary">Loggin</a>
-            <a href="../Actuadores/Actuadores.html" class="btn btn-secondary">Actuadores</a>
+        <body>
+        <header class="topbar">
+            
+            <button id="btn-menu" class="btn-icono" type="button" aria-label="Abrir menú">
+                <i data-lucide="menu" width="20" height="20"></i>
+                <span>Menú</span>
+            </button>
 
+            <h1>Estado del Galpón</h1>
+
+            <!-- Botón de Inicio de control -->
+            <button id="btn-control" class="btn iniciar">Iniciar Control</button>
         </header>
 
-        <main>
-            <section class="galpon-container">
-            <!--  Botones e input box de cantidad de filas y columnas  -->
-                <div class="controles-grilla">
-                    <div class="control-item">
-                        <label for="input-filas">Cantidad de filas:</label>
-                        <div class="number-stepper">
-                            <button type="button" class="btn-step" data-target="input-filas" data-step="-1" aria-label="Disminuir filas">-</button>
-                            <input type="number" id="input-filas" min="1" max="10" value="2">
-                            <button type="button" class="btn-step" data-target="input-filas" data-step="1" aria-label="Aumentar filas">+</button>
-                        </div>
-                        <label for="input-cols">Cantidad de sensores:</label>
-                        <div class="number-stepper">
-                            <button type="button" class="btn-step" data-target="input-cols" data-step="-1" aria-label="Disminuir sensores">-</button>
-                            <input type="number" id="input-cols" min="1" max="20" value="3">
-                            <button type="button" class="btn-step" data-target="input-cols" data-step="1" aria-label="Aumentar sensores">+</button>
+        <div id="overlay-menu" class="overlay-menu"></div> <!-- Overlay para el menú lateral -->
+
+        <!-- menu lateral -->
+        <aside id="menu-lateral" class="menu-lateral">
+        <div class="menu-top">
+            <span>Menú</span>
+            <button id="btn-cerrar-menu" class="btn-icono-solo"
+                    type="button" aria-label="Cerrar menú">
+            <i data-lucide="x" width="18" height="18"></i>
+            </button>
+        </div>
+        <nav id="lista-paginas"></nav>
+        </aside>
+    
+            
+        <div class="container">
+
+            <div id="reloj-actual" class="reloj">--:--:--</div>
+     
+            <main>
+                <section class="galpon-container">
+                <!--  Botones e input box de cantidad de filas y columnas  -->
+                    <div class="controles-grilla">
+                        <div class="control-item">
+                            <label for="input-filas">Cantidad de filas:</label>
+                            <div class="number-stepper">
+                                <button type="button" class="btn-step" data-target="input-filas" data-step="-1" aria-label="Disminuir filas">-</button>
+                                <input type="number" id="input-filas" min="1" max="10" value="2">
+                                <button type="button" class="btn-step" data-target="input-filas" data-step="1" aria-label="Aumentar filas">+</button>
+                            </div>
+                            <label for="input-cols">Cantidad de sensores:</label>
+                            <div class="number-stepper">
+                                <button type="button" class="btn-step" data-target="input-cols" data-step="-1" aria-label="Disminuir sensores">-</button>
+                                <input type="number" id="input-cols" min="1" max="20" value="3">
+                                <button type="button" class="btn-step" data-target="input-cols" data-step="1" aria-label="Aumentar sensores">+</button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            
-                <!-- Contenedor relativo que ajusta exactamente al tamaño de la imagen -->
-                <div class="mapa-wrapper" id="mapa-galpon">
-                    <img src="../Imagenes/Galpon de pollos imagen de inicio.jfif" alt="Estructura del Galpón" class="imagen-galpon">
-                    <div id="capa-nodos" class="capa-nodos"></div>
-                </div>
-            </section>
+                
+                    <!-- Contenedor relativo que ajusta exactamente al tamaño de la imagen -->
+                    <div class="mapa-wrapper" id="mapa-galpon">
+                        <img src="../Imagenes/Galpon de pollos imagen de inicio.jfif" alt="Estructura del Galpón" class="imagen-galpon">
+                        <div id="capa-nodos" class="capa-nodos"></div>
+                    </div>
+                </section>
 
-            <!-- Mapa Interactivo del Galpón 
-            <section class="panel-mapa">
-                <h2>Distribución de Nodos</h2>
-                <div class="contenedor-galpon" id="mapa-galpon">
+                <!-- Mapa Interactivo del Galpón 
+                <section class="panel-mapa">
+                    <h2>Distribución de Nodos</h2>
+                    <div class="contenedor-galpon" id="mapa-galpon">
+                        
+                        <img src="../Imagenes/Galpon de pollos imagen de inicio.jfif" alt="Plano del Galpón" class="img-fondo">
                     
-                    <img src="../Imagenes/Galpon de pollos imagen de inicio.jfif" alt="Plano del Galpón" class="img-fondo">
-                   
-                </div>
-            </section>
-            -->
+                    </div>
+                </section>
+                -->
 
-            <!-- Tabla de Promedios -->
-            <section class="panel-promedios">
-                <h2>Lecturas Promedio del Galpón</h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Hora de Lectura</th>
-                            <th>Temperatura Promedio</th>
-                            <th>Humedad Promedio</th>
-                            <th>Luz Promedio</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td id="tabla-hora">--:--:--</td>
-                            <td id="prom-temp">-- °C</td>
-                            <td id="prom-hum">-- %</td>
-                            <td id="prom-luz">-- lx</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
+                <!-- Tabla de Promedios -->
+                <section class="panel-promedios">
+                    <h2>Lecturas Promedio del Galpón</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hora de Lectura</th>
+                                <th>Temperatura Promedio</th>
+                                <th>Humedad Promedio</th>
+                                <th>Luz Promedio</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td id="tabla-hora">--:--:--</td>
+                                <td id="prom-temp">-- °C</td>
+                                <td id="prom-hum">-- %</td>
+                                <td id="prom-luz">-- lx</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
 
-            <!-- Panel de Etapa Actual -->
-            <section class="panel-etapa">
-                <h2>Configuración de Etapa Actual</h2>
-                <div class="datos-etapa">
-                    <p><strong>Etapa:</strong> <span id="etapa-nombre">Cargando...</span></p>
-                    <p><strong>Día de ciclo:</strong> <span id="etapa-dia">--</span></p>
-                    <p><strong>Temp. Objetivo:</strong> <span id="etapa-temp">--</span> °C</p>
-                    <p><strong>Humedad Objetivo:</strong> <span id="etapa-hum">--</span> %</p>
-                    <p><strong>Luz Objetivo:</strong> <span id="etapa-luz">--</span> lx</p>
-                </div>
-            </section>
-        </main>
-    </div>
+                <!-- Panel de Etapa Actual -->
+                <section class="panel-etapa">
+                    <h2>Configuración de Etapa Actual</h2>
+                    <div class="datos-etapa">
+                        <p><strong>Etapa:</strong> <span id="etapa-nombre">Cargando...</span></p>
+                        <p><strong>Rango de días:</strong> <span id="etapa-dia">--</span></p>
+                        <p><strong>Rango de temperatura:</strong> <span class="valor"><span id="etapa-temp">--</span> °C</span></p>
+                        <p><strong>Rango de humedad:</strong> <span class="valor"><span id="etapa-hum">--</span> %</span></p>
+                        <p><strong>Rango de luz:</strong> <span class="valor"><span id="etapa-luz">--</span> %</span></p>
+                    </div>
+                </section>
+            </main>
+        </div>
        
         <script type="module" src="../PagInicio/scriptInicio.js"></script>
     </body>

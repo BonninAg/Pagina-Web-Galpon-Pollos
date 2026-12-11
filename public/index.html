@@ -1,23 +1,20 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monitoreo Firebase RTDB</title>
-     
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Galpón</title>
+  <link rel="stylesheet" href="./login.css">
 </head>
 <body>
+  <main class="menu">
+    <h1>Control de Galpón</h1>
+    <button type="button" data-url="./PagInicio/indexInicio.html">Inicio</button>
+    <button type="button" data-url="./configGalpon/index.html">Configuración</button>
+    <button type="button" data-url="./Actuadores/Actuadores.html">Actuadores</button>
+  </main>
+  <script src="./login.js"></script>
 
-    <h1>Datos en Tiempo Real desde Firebase</h1>
-    
-    <div style="background: #cc0d0d; padding: 15px; border-radius: 5px; font-family: monospace;">
-        <p>Valor actual:</p>
-        <pre id="valor-dato">Cargando datos...</pre>
-    </div>
-
-
-    <a href="PagInicio/indexInicio.html" class="boton-redireccion"> Inicio</a>
-    <a href="configGalpon/index.html" class="boton-redireccion"> Configuración</a>  
+  
 </body>
 </html>

@@ -2,6 +2,14 @@ import { ref, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.2/fi
 import { db } from "../firebase-config.js";
 
 
+
+const PAGINAS_MENU = [
+  { titulo: "Inicio", href: "../PagInicio/indexInicio.html" },
+  { titulo: "Configuración", href: "../configGalpon/index.html"},
+  { titulo: "Actuadores", href: "../Actuadores/Actuadores.html" },
+  { titulo: "Logout", href: "../index.html" }
+];
+
 // 2. Configuración modular de paneles e íconos (Fácil de escalar)
 const CONFIG_GRUPOS = [
   {
@@ -106,3 +114,27 @@ onValue(actuadoresRef, (snapshot) => {
   badgeConexion.textContent = "Error de conexión";
   badgeConexion.className = "badge desconectado";
 });
+
+
+
+const menuLateral = document.getElementById("menu-lateral");
+const overlayMenu = document.getElementById("overlay-menu");
+const btnMenu = document.getElementById("btn-menu");
+const btnCerrarMenu = document.getElementById("btn-cerrar-menu");
+const listaPaginas = document.getElementById("lista-paginas");
+
+function abrirMenu(mostrar) {
+  menuLateral.classList.toggle("abierto", mostrar);
+  overlayMenu.classList.toggle("visible", mostrar);
+}
+
+PAGINAS_MENU.forEach((pag) => {
+  const link = document.createElement("a");
+  link.href = pag.href;
+  link.textContent = pag.titulo;
+  listaPaginas.appendChild(link);
+});
+
+btnMenu.addEventListener("click", () => abrirMenu(true));
+btnCerrarMenu.addEventListener("click", () => abrirMenu(false));
+overlayMenu.addEventListener("click", () => abrirMenu(false));
