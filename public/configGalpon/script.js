@@ -26,20 +26,17 @@ async function cargarValores (){
 }
 
 
-// Copia de trabajo que el usuario va modificando
+// Copia las configuraciones de control del galpon
 let configRows = await cargarValores ();
 
-// 2. REFERENCIAS AL DOM
+// REFERENCIAS AL DOM
 const tableBody = document.getElementById('tableBody');
 const btnAddRow = document.getElementById('btnAddRow');
 const btnReset = document.getElementById('btnReset');
 const btnSave = document.getElementById('btnSave');
 const statusMessage = document.getElementById('statusMessage');
 
-// 3. FUNCIONES DE RENDERIZADO
-/**
- * Genera el HTML de un input numérico con su etiqueta de unidad opcional
- */
+// Esto crea una celda para ingresar datos
 function createInputCell(rowIndex, field, value, unit = '', min, max, step) {
     return `
         <td>
@@ -61,10 +58,8 @@ function createInputCell(rowIndex, field, value, unit = '', min, max, step) {
     `;
 }
 
-/**
- * Dibuja todas las filas en el tbody basándose en el arreglo `configRows`
- */
 
+// Dibuja todas las filas en el tbody basándose en el arreglo `configRows`
 
 function renderTable() {
     console.log('configRows tipo:', typeof configRows, 'Value:', configRows);
@@ -105,7 +100,7 @@ function renderTable() {
     `).join('');
 }
 
-// 4. MANEJADORES DE EVENTOS (Delegación de eventos para mayor eficiencia)
+// Escucha cuando se ingresa un numero en una celda
 tableBody.addEventListener('change', (Input_Box) => {
     if (Input_Box.target.tagName !== 'INPUT') {
         return;
@@ -118,9 +113,11 @@ tableBody.addEventListener('change', (Input_Box) => {
     const rowIndex = Number(Input_Box.target.dataset.row);
     const field = Input_Box.target.dataset.field;
     const val = parseFloat(Input_Box.target.value) || 0;
+  
     configRows[rowIndex][field] = val;
 });
 
+//valida el valor del numero de la celda
 function validarCampos() {
     const Lista_De_Campos = tableBody.querySelectorAll('input[type="number"]');
 
@@ -164,9 +161,7 @@ function validarCampos() {
 return true;
 }
 
-
-
-
+//Escucha el boton de borrar fila
 tableBody.addEventListener('click', (Input_Box) => {
     const deleteBtn = Input_Box.target.closest('[data-delete]');
     if (deleteBtn) {
@@ -180,6 +175,7 @@ tableBody.addEventListener('click', (Input_Box) => {
     }
 });
 
+//escucha el boton de agregar fila
 btnAddRow.addEventListener('click', () => {
     const lastRow = configRows[configRows.length - 1];
     const nextStart = lastRow ? lastRow.Dia_Hasta + 1 : 0;
@@ -202,12 +198,14 @@ btnAddRow.addEventListener('click', () => {
     renderTable();
 });
 
+//Escucha el boton de restablecer la configuracion
 btnReset.addEventListener('click', async () => {
     configRows = await cargarValores ();
     renderTable();
     showStatus('Valores restablecidos a la tabla original.');
 });
 
+//Escucha el boton de guardar
 btnSave.addEventListener('click', async () => {
   
     if (validarCampos() == false) {
@@ -219,7 +217,8 @@ btnSave.addEventListener('click', async () => {
     await saveConfigToFirebase();
 });
 
-// 5. UTILIDADES
+
+// Mostar mensajes por pantalla
 function showStatus(text, isError = false) {
     statusMessage.textContent = text;
     statusMessage.style.borderColor = isError ? 'var(--danger)' : 'var(--success)';
@@ -231,6 +230,7 @@ function showStatus(text, isError = false) {
     }, 3000);
 }
 
+//Mandar a la base de datos
 async function saveConfigToFirebase() {
     try {
         // Generar objeto a partir de las filas actuales de la tabla
@@ -255,6 +255,7 @@ async function saveConfigToFirebase() {
     }
 }
 
+//valida si las filas estan bien configuradas.
 function validarConfiguracion() {
     for (let i = 0; i < configRows.length; i++) {
         // Validaciones de consistencia para cada fila
@@ -296,7 +297,7 @@ function validarConfiguracion() {
 return true;
 }
 
-// 6. INICIALIZACIÓN
+//INICIALIZACIÓN
 renderTable();
 
 // Inicializar los íconos SVG generados
